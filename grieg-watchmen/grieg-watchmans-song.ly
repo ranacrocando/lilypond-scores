@@ -20,16 +20,12 @@
   tagline = \markup {
     \override #'(font-size . -4)
     \center-align {
-      \column {
-        \line {
-          \bold "This work is dedicated to the public domain under the Creative Commons Zero (CC0) license."
-        }
-        \line {
-          Based on
-          \with-url
-          #"https://imslp.org/wiki/Special:ReverseLookup/336077"
-          "Edition Peters No. 1269 (Ruthardt)"
-        }
+      \line {
+        \bold "This work is dedicated to the public domain under the Creative Commons Zero (CC0) license."
+        Based on
+        \with-url
+        #"https://imslp.org/wiki/Special:ReverseLookup/336077"
+        "Edition Peters No. 1269 (Ruthardt)."
       }
     }
   }
