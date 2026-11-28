@@ -91,7 +91,7 @@ lhPhraseB = {
 
 rhGhostsE = {
   s1 |
-  r2 r4 \tuplet 3/2 { <b e' g'>8 <e' g' b'> <g' b' e''>-> } |
+  r2 r4 \tuplet 3/2 { <b e' g'>8 <e' g' b'> <g' b' e''> } |
   <g' b' e''>4. <e' g' b'>8 <b e' g'>4 <e' g' b'> |
   <d' fis' a' d''>1 |
 }
@@ -110,7 +110,7 @@ lhGhostsE = {
 % bars 22-24
 rhGhostsF = {
   s1 |
-  r2 r4 \tuplet 3/2 { <c' f' a'>8 <f' a' c''> <a' c'' f''>-> } |
+  r2 r4 \tuplet 3/2 { <c' f' a'>8 <f' a' c''> <a' c'' f''> } |
   <a' c'' f''>4. <f' a' c''>8 <c' f' a'>4 <e' a' c''> |
 }
 lhGhostsF = {
