@@ -18,10 +18,6 @@ to [latest release](https://github.com/ranacrocando/lilypond-scores/releases/lat
 | Der Mond ist aufgegangen                  | Matthias Claudius | [PDF](https://github.com/ranacrocando/lilypond-scores/releases/latest/download/der-mond-ist-aufgegangen.pdf)  | Melody + Chords        | DIN A5 paper size                                                          |
 | Aria sub Elevatione (Muffat Variations)   | Gottlieb Muffat   | [PDF](https://github.com/ranacrocando/lilypond-scores/releases/latest/download/muffat-variations.pdf)         | Orgel (manualiter)     | [IMSLP](https://imslp.org/wiki/Special:ReverseLookup/979858)               |
 | Dona Nobis Pacem                          | Traditional       | [PDF](https://github.com/ranacrocando/lilypond-scores/releases/latest/download/dona-nobis-pacem.pdf)          | Melody + Text + Chords | DIN A5 paper size                                                          |
-<<<<<<< HEAD
-| Wächterlied (Watchman's Song), Op. 12/3   | Edvard Grieg      | [PDF](https://github.com/ranacrocando/lilypond-scores/releases/latest/download/grieg-watchmans-song.pdf)      | Klavier                | [IMSLP](https://imslp.org/wiki/Special:ReverseLookup/336077)               |
-| Wächterlied (Watchman's Song), Op. 12/3   | Edvard Grieg      | [PDF](https://github.com/ranacrocando/lilypond-scores/releases/latest/download/grieg-watchmans-song-accordion.pdf) | Akkordeon              | [IMSLP](https://imslp.org/wiki/Special:ReverseLookup/336077)               |
-=======
 | Vægtersang (Watchman's Song), Op. 12/3    | Edvard Grieg      | [PDF](https://github.com/ranacrocando/lilypond-scores/releases/latest/download/grieg-watchmans-song.pdf)      | Klavier                | Source: [Peters 1269](https://imslp.org/wiki/Special:ReverseLookup/336077) |
->>>>>>> add-grieg-watchmans-song
+| Vægtersang (Watchman's Song), Op. 12/3    | Edvard Grieg      | [PDF](https://github.com/ranacrocando/lilypond-scores/releases/latest/download/grieg-watchmans-song-accordion.pdf) | Akkordeon              | Source: [Peters 1269](https://imslp.org/wiki/Special:ReverseLookup/336077) |
 
