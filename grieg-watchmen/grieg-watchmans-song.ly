@@ -1,0 +1,272 @@
+\version "2.24.4"
+% this is based on
+% https://imslp.org/wiki/Special:ReverseLookup/336077 (Edition Peters No. 1269, ed. Ruthardt, pages 6-7)
+% licensed under the Creative Commons CC0 1.0 Universal Public Domain Dedication
+% find the source code here: https://github.com/ranacrocando/lilypond-scores
+%
+% Bar numbers follow the source: the upbeat is bar 0, the Intermezzo starts at bar 25,
+% the return of the opening at bar 40.
+
+\header {
+  title = "Wächterlied"
+  subtitle = "Watchman's Song"
+  subsubtitle = "(Nach einer Aufführung von Shakespeare's Macbeth componirt)"
+  composer = "Edvard Grieg (1843-1907)"
+  opus = "Op. 12, No. 3"
+  tagline = \markup {
+    \override #'(font-size . -4)
+    \center-align {
+      \column {
+        \line {
+          \bold "This work is dedicated to the public domain under the Creative Commons Zero (CC0) license."
+        }
+        \line {
+          Based on
+          \with-url
+          #"https://imslp.org/wiki/Special:ReverseLookup/336077"
+          "Edition Peters No. 1269 (Ruthardt)"
+        }
+      }
+    }
+  }
+}
+
+global = {
+  \time 2/2
+  \key e \major
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Shared phrases of the song (Molto Andante)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% bars 1-2 (= 13-14, 21-22, 45-46); the slur starts on the upbeat before
+rhPhraseA = {
+  e'4) e' dis' cis'8 b |
+  <a cis'>2 <gis e'>4 r |
+}
+lhPhraseA = {
+  e4) e dis cis8 b, |
+  <a, e>2 <cis e>4 r |
+}
+
+% bar 7 and first half of bar 8 (= 15-16, 23-24)
+rhCadence = {
+  << { \voiceOne fis'4 fis' fis'4. e'8 }
+     \new Voice { \voiceTwo cis'4 a <a b>2 } >> \oneVoice |
+  <gis b e'>2
+}
+lhCadence = {
+  << { \voiceOne e4 e e( dis) }
+     \new Voice { \voiceTwo a,4 fis, b,2 } >> \oneVoice |
+  <e, b, e>2
+}
+
+% bars 9-12 without the last beat (= 17-20, 41-44)
+rhPhraseB = {
+  << {
+    \voiceOne
+    b'8 cis'' dis''4 dis'' b' |
+    gis' ais' b' b'~ |
+    b'8 cis'' dis'' b' dis''4 cis''8 b' |
+    gis'4( ais' b')
+  }
+  \new Voice {
+    \voiceTwo
+    gis'4 fis' e'2~ |
+    e'2 dis'4 r |
+    gis'4 fis' e'2~ |
+    e'2 dis'4
+  } >> \oneVoice
+}
+lhPhraseB = {
+  gis2 cis~ |
+  cis4 fis b, r |
+  gis2 cis~ |
+  cis4 fis b,
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Intermezzo: four groups alternating between E minor and F major (Neapolitan)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+rhGhostsE = {
+  s1 |
+  r2 r4 \tuplet 3/2 { <b e' g'>8 <e' g' b'> <g' b' e''>-> } |
+  <g' b' e''>4. <e' g' b'>8 <b e' g'>4 <e' g' b'> |
+  <d' fis' a' d''>1 |
+}
+lhGhostsE = {
+  << {
+    \voiceOne
+    r4\sustainOn r8 \tuplet 7/4 { b,32 e g b g e b, }
+    r4 r8 \tuplet 7/4 { b,32 e g b g e b, }
+  }
+  \new Voice { \voiceTwo e,2 e, } >> \oneVoice |
+  e,2.\sustainOff s4 |
+  s1 |
+  s1 |
+}
+
+% bars 29-31 (= 37-39)
+rhGhostsF = {
+  s1 |
+  r2 r4 \tuplet 3/2 { <c' f' a'>8 <f' a' c''> <a' c'' f''>-> } |
+  <a' c'' f''>4. <f' a' c''>8 <c' f' a'>4 <e' a' c''> |
+}
+lhGhostsF = {
+  << {
+    \voiceOne
+    r4\sustainOn r8 \tuplet 7/4 { c,32 f a c' a f c, }
+    r4 r8 \tuplet 7/4 { c,32 f a c' a f c, }
+  }
+  \new Voice { \voiceTwo f,2 f, } >> \oneVoice |
+  f,2.\sustainOff s4 |
+  s2. a4 |
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Right hand
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+rightHand = {
+  \clef treble
+  \global
+  \tempo "Molto Andante e semplice."
+  \partial 4 b4( |
+  % bars 1-8
+  \rhPhraseA
+  <cis' fis'>4-.( <cis' fis'>-. <b fis'>-. <b fis'>-.) |
+  <b gis'>2 r4 gis'4( |
+  cis''4) cis'' b' a'8 gis' |
+  << { \voiceOne a'2 gis' } \new Voice { \voiceTwo cis'4 dis' e'2 } >> \oneVoice |
+  \rhCadence r4 b'4~ |
+  % bars 9-16
+  \rhPhraseB b4( |
+  \rhPhraseA
+  \rhCadence r4 b'4~ |
+  % bars 17-24
+  \rhPhraseB b4( |
+  \rhPhraseA
+  \rhCadence r2 |
+  \bar "||"
+
+  % bars 25-39: Intermezzo
+  \key e \minor
+  \tempo \markup \column { "Intermezzo." \normal-text "(Geister der Nacht.)" }
+  \rhGhostsE
+  \rhGhostsF
+  <dis' fis'! b'>1 |
+  \rhGhostsE
+  \rhGhostsF
+  \bar "||"
+
+  % bars 40-52
+  \key e \major
+  <dis' fis' b'>2 r4 b'4~ |
+  \rhPhraseB b4( |
+  \rhPhraseA
+  <cis' fis'>4-.( <cis' fis'>-. <cis' a'>-. <cis' a'>-.) |
+  <bis gis'>2. gis'4( |
+  cis''4) cis'' b' a'8 gis' |
+  << { \voiceOne a'2 gis' } \new Voice { \voiceTwo cis'4 dis' e' bis } >> \oneVoice |
+  << { \voiceOne fis'4^\markup \italic "ritard." fis' fis'4.( e'8) }
+     \new Voice { \voiceTwo cis'4 a <a b>2 } >> \oneVoice |
+  <gis b e'>1\fermata |
+  \bar "|."
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Left hand
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+leftHand = {
+  \clef bass
+  \global
+  \partial 4 b,4( |
+  % bars 1-8
+  \lhPhraseA
+  <a, e>4-.( <a, e>-. <b, dis>-. <b, dis>-.) |
+  <e, e>2 r4 gis4( |
+  cis'4) cis' b a8 gis |
+  a4 fis cis2 |
+  \lhCadence r2 |
+  % bars 9-16
+  \lhPhraseB b,4( |
+  \lhPhraseA
+  \lhCadence r2 |
+  % bars 17-24
+  \lhPhraseB b,4( |
+  \lhPhraseA
+  \lhCadence r2 |
+
+  % bars 25-39: Intermezzo
+  \key e \minor
+  \lhGhostsE
+  \lhGhostsF
+  b1 |
+  \lhGhostsE
+  \lhGhostsF
+
+  % bars 40-52
+  \key e \major
+  b2 r |
+  \lhPhraseB b,4( |
+  \lhPhraseA
+  <a, e>4-.( <a, e>-. <fis, e>-. <fis, e>-.) |
+  <gis, dis>2. gis4( |
+  cis'4) cis' b a8 gis |
+  a4 fis cis gis, |
+  << { \voiceOne e4 e e( dis) }
+     \new Voice { \voiceTwo a,4 fis, b,2 } >> \oneVoice |
+  <e, b, e>1\fermata |
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Dynamics (between the staves)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+dynamicsGhostsE = {
+  s4. s8\pp s2 |
+  s1 |
+  s2.\< s4\! |
+}
+
+dynamics = {
+  \partial 4 s4\p |
+  s1*3 |
+  s2. s4\mf |
+  s1*20 |
+  % Intermezzo
+  \dynamicsGhostsE
+  s1\f |
+  s4. s8\pp s2 |
+  s2. s4\< |
+  s2.\> s4\! |
+  s1 |
+  \dynamicsGhostsE
+  s1\f |
+  s4. s8\pp s2 |
+  s2. s4\< |
+  s2.\> s4\! |
+  % bars 40-52
+  s2. s4\p |
+  s2.\< s4\! |
+  s2.\> s4\! |
+  s2\< s4\> s4\! |
+  s1*4 |
+  s2.\< s4\! |
+  s1*2 |
+  s2 s4\> s8 s8\! |
+  s1 |
+}
+
+\score {
+  \new PianoStaff <<
+    \new Staff = "rightHand" \rightHand
+    \new Dynamics \dynamics
+    \new Staff = "leftHand" \leftHand
+  >>
+  \layout {}
+  \midi { \tempo 2 = 50 }
+}
