@@ -1,5 +1,6 @@
 \version "2.24.4"
 #(set-default-paper-size "a4" 'portrait)
+#(use-modules (lily accreg))
 % this is based on
 % https://imslp.org/wiki/Special:ReverseLookup/336077 (Edition Peters No. 1269, ed. Ruthardt; PDF pages 8-9, printed pages 6-7)
 % licensed under the Creative Commons CC0 1.0 Universal Public Domain Dedication
@@ -9,7 +10,8 @@
 % the bass staff keeps only the lowest voice of the left hand; all other left-hand notes
 % are moved to the upper staff (an octave higher where they would lie below F3,
 % exact doublings merged). Exception: bars 7/15/23/51 keep both left-hand voices.
-% Pedal marks are omitted.
+% Pedal marks are omitted; the pedalled Intermezzo bass notes are tied instead.
+% Added for accordion: register suggestions (bars 0, 25, 40), portato in bars 3 and 47.
 %
 % Bar numbers follow the source: the upbeat is bar 0, the Intermezzo starts at bar 25,
 % the return of the opening at bar 40.
@@ -117,7 +119,7 @@ rhGhostsE = {
   <d' fis' a' d''>1 |
 }
 lhGhostsE = {
-  e,2 e, |
+  e,1~ |
   e,2. s4 |
   s1 |
   s1 |
@@ -131,7 +133,7 @@ rhGhostsF = {
   <a' c'' f''>4. <f' a' c''>8 <c' f' a'>4 <e' a' c''> |
 }
 lhGhostsF = {
-  f,2 f, |
+  f,1~ |
   f,2. s4 |
   s2. a4 |
 }
@@ -144,10 +146,11 @@ rightHand = {
   \clef treble
   \global
   \tempo "Molto Andante e semplice."
+  \discant "10"
   \partial 4 b4( |
   % bars 1-8
   \rhPhraseA
-  <cis' e' fis'>4-.( <cis' e' fis'>-. <b dis' fis'>-. <b dis' fis'>-.) |
+  <cis' e' fis'>4-_( <cis' e' fis'>-_ <b dis' fis'>-_ <b dis' fis'>-_) |
   <b e' gis'>2 r4 gis'4( |
   cis''4) cis'' b' a'8 gis' |
   << { \voiceOne a'2 gis' } \new Voice { \voiceTwo cis'4 dis' e'2 } >> \oneVoice |
@@ -165,6 +168,7 @@ rightHand = {
   % bars 25-39: Intermezzo
   \key e \minor
   \tempo \markup \column { "Intermezzo." \normal-text "(Geister der Nacht.)" }
+  \discant "11"
   \rhGhostsE
   \rhGhostsF
   <dis' fis'! b'>1 |
@@ -174,10 +178,11 @@ rightHand = {
 
   % bars 40-52
   \key e \major
+  \discant "10"
   <dis' fis' b'>2 r4 b'4~ |
   \removeWithTag #'slur \rhPhraseB b4( |
   \rhPhraseA
-  <cis' e' fis'>4-.( <cis' e' fis'>-. <cis' e' a'>-. <cis' e' a'>-.) |
+  <cis' e' fis'>4-_( <cis' e' fis'>-_ <cis' e' a'>-_ <cis' e' a'>-_) |
   <bis dis' gis'>2. gis'4( |
   cis''4) cis'' b' a'8 gis' |
   << { \voiceOne a'2 gis' } \new Voice { \voiceTwo cis'4 dis' e' bis } >> \oneVoice |
@@ -197,7 +202,7 @@ leftHand = {
   \partial 4 b,4( |
   % bars 1-8
   \lhPhraseA
-  a,4-.( a,-. b,-. b,-.) |
+  a,4-_( a,-_ b,-_ b,-_) |
   e,2 r4 gis4( |
   cis'4) cis' b a8 gis |
   a4 fis cis2 |
@@ -224,7 +229,7 @@ leftHand = {
   b2 r |
   \lhPhraseB b,4( |
   \lhPhraseA
-  a,4-.( a,-. fis,-. fis,-.) |
+  a,4-_( a,-_ fis,-_ fis,-_) |
   gis,2. gis4( |
   cis'4) cis' b a8 gis |
   a4 fis cis gis, |
