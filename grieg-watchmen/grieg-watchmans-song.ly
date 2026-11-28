@@ -101,7 +101,7 @@ lhGhostsE = {
     r4\sustainOn r8 \tuplet 7/4 { b,32 e g b g e b, }
     r4 r8 \tuplet 7/4 { b,32 e g b g e b, }
   }
-  \new Voice { \voiceTwo e,2 e, } >> \oneVoice |
+  \new Voice { \voiceTwo \stemUp e,2 e, } >> \oneVoice |
   e,2.\sustainOff s4 |
   s1 |
   s1 |
@@ -119,7 +119,7 @@ lhGhostsF = {
     r4\sustainOn r8 \tuplet 7/4 { c32 f a c' a f c }
     r4 r8 \tuplet 7/4 { c32 f a c' a f c }
   }
-  \new Voice { \voiceTwo f,2 f, } >> \oneVoice |
+  \new Voice { \voiceTwo \stemUp f,2 f, } >> \oneVoice |
   f,2.\sustainOff s4 |
   s2. a4 |
 }
