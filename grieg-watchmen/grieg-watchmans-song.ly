@@ -1,4 +1,5 @@
 \version "2.24.4"
+#(set-default-paper-size "a4" 'portrait)
 % this is based on
 % https://imslp.org/wiki/Special:ReverseLookup/336077 (Edition Peters No. 1269, ed. Ruthardt; PDF pages 8-9, printed pages 6-7)
 % licensed under the Creative Commons CC0 1.0 Universal Public Domain Dedication
