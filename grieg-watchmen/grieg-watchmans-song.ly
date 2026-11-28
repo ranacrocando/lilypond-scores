@@ -13,6 +13,7 @@
   subsubtitle = "(Nach einer Aufführung von Shakespeare's Macbeth componirt)"
   composer = "Edvard Grieg (1843-1907)"
   opus = "Op. 12, No. 3"
+  meter = \markup \italic "Source: Edition Peters No. 1269, ed. Ruthardt"
   tagline = \markup {
     \override #'(font-size . -4)
     \center-align {
