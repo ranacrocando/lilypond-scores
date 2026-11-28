@@ -1,6 +1,6 @@
 \version "2.24.4"
 % this is based on
-% https://imslp.org/wiki/Special:ReverseLookup/336077 (Edition Peters No. 1269, ed. Ruthardt, pages 6-7)
+% https://imslp.org/wiki/Special:ReverseLookup/336077 (Edition Peters No. 1269, ed. Ruthardt; PDF pages 8-9, printed pages 6-7)
 % licensed under the Creative Commons CC0 1.0 Universal Public Domain Dedication
 % find the source code here: https://github.com/ranacrocando/lilypond-scores
 %
@@ -62,14 +62,15 @@ lhCadence = {
   <e, b, e>2
 }
 
-% bars 9-12 without the last beat (= 17-20, 41-44)
+% bars 9-12 without the last beat (= 17-20, 41-44); bar 44 has no slur (tag noSlur)
 rhPhraseB = {
   << {
     \voiceOne
     b'8 cis'' dis''4 dis'' b' |
     gis' ais' b' b'~ |
     b'8 cis'' dis'' b' dis''4 cis''8 b' |
-    gis'4( ais' b')
+    \tag #'slur { gis'4( ais' b') }
+    \tag #'noSlur { gis'4 ais' b' }
   }
   \new Voice {
     \voiceTwo
@@ -117,8 +118,8 @@ rhGhostsF = {
 lhGhostsF = {
   << {
     \voiceOne
-    r4\sustainOn r8 \tuplet 7/4 { c,32 f a c' a f c, }
-    r4 r8 \tuplet 7/4 { c,32 f a c' a f c, }
+    r4\sustainOn r8 \tuplet 7/4 { c32 f a c' a f c }
+    r4 r8 \tuplet 7/4 { c32 f a c' a f c }
   }
   \new Voice { \voiceTwo f,2 f, } >> \oneVoice |
   f,2.\sustainOff s4 |
@@ -142,11 +143,11 @@ rightHand = {
   << { \voiceOne a'2 gis' } \new Voice { \voiceTwo cis'4 dis' e'2 } >> \oneVoice |
   \rhCadence r4 b'4~ |
   % bars 9-16
-  \rhPhraseB b4( |
+  \removeWithTag #'noSlur \rhPhraseB b4( |
   \rhPhraseA
   \rhCadence r4 b'4~ |
   % bars 17-24
-  \rhPhraseB b4( |
+  \removeWithTag #'noSlur \rhPhraseB b4( |
   \rhPhraseA
   \rhCadence r2 |
   \bar "||"
@@ -164,7 +165,7 @@ rightHand = {
   % bars 40-52
   \key e \major
   <dis' fis' b'>2 r4 b'4~ |
-  \rhPhraseB b4( |
+  \removeWithTag #'slur \rhPhraseB b4( |
   \rhPhraseA
   <cis' fis'>4-.( <cis' fis'>-. <cis' a'>-. <cis' a'>-.) |
   <bis gis'>2. gis'4( |
