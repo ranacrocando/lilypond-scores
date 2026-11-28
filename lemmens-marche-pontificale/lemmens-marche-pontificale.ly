@@ -802,14 +802,261 @@ pedalStart = {
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% bars 78-141: PLACEHOLDER
-% To be replaced by the Trio in B-flat (appended to the variables above).
+% bars 78-141: Trio in B-flat (78-103), main theme ff in D (104-), quiet ending
+% with the theme in the pedal, tutti close. Chunks: A = 78-85, then B..H in order.
+% Variable prefixes: u = upper staff, lo = lower staff upper voice, lt = lower staff
+% lower voice, p = pedal.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-upperEnd = {}
-lowerEndOne = {}
-lowerEndTwo = {}
-pedalEnd = {}
+\version "2.24.4"
+uA = {
+  <<
+    { \voiceOne
+      d''2 c'' | bes' a' | g' f'~ | f'4. d'8 c'4 r |
+      ees''2( d'') | g''2. f''4 | a'2. bes'4 | c''2 cis'' |
+    }
+    \new Voice { \voiceTwo
+      f'2 ees' | d' c' | bes a | bes2 a4 s |
+      c''2. bes'4 | a'2 bes' | ees' d' | c' f'~ |
+    }
+    \new Voice { \voiceThree
+      f'1~ | f'~ | f' | s |
+      f'1 | s1*3 |
+    }
+  >> \oneVoice
+}
+loA = {
+  f2. \tuplet 3/2 { f8 s f~ } | f2. \tuplet 3/2 { f8 s f~ } | f2. \tuplet 3/2 { f8 s f~ } | f2. \tuplet 3/2 { f8 c f } |
+  a2. \tuplet 3/2 { bes8 f bes } | ees'2. \tuplet 3/2 { d'8 f d' } | c'2. \tuplet 3/2 { bes8 f bes } | a2 f~ |
+}
+ltA = {
+  bes,4 f,2 \tuplet 3/2 { f8 a,4 } | bes,4 f,2 \tuplet 3/2 { f8 c4 } | d4 f,2 \tuplet 3/2 { f8 ees4 } | d4 f,2 f4 |
+  a4 f2 bes4 | ees'4 f2 d'4 | c'4 f2 bes4 | a4 f2 \tuplet 3/2 { ees8 d c } |
+}
+pA = { R1*8 }
+uB = {
+  <<
+    { \voiceOne
+      d''2 c''! | bes' aes' | g'2 b'4 <g' d''>4 | <d'' f''>2 <c'' ees''>~ | <c'' ees''>4 <bes' d''>2 <a' c''>4~ |
+      <a' c''>4 bes' a'2 | g'4 ^\markup "Sw." d'8.-! d'16-! cis'4-! g'^\markup "Gr." \p |
+      d'4 ^\markup "Sw." d'8.-! d'16-! cis'4-! g'^\markup "Gr." | d'4 g' cis'-! g' |
+    }
+    \new Voice { \voiceTwo
+      f'2 ees' | d' c' | b2 d'4 g' | g'2 g' | f' ees' |
+      s4 g'2 fis'4 | bes4 s2. | s1 | s1 |
+    }
+    \new Voice { \voiceThree
+      f'1~ | f'~ | f'2. s4 | s1 | s1 |
+      d'2 ees'4 c' | s1 | s1 | s1 |
+    }
+  >> \oneVoice
+}
+loB = {
+  f2. \tuplet 3/2 { f8 s f~ } | f2. \tuplet 3/2 { f8 s f~ } | f2. \tuplet 3/2 { f8 d g } | s1 | s1 |
+  s1 | s4 g4~ g s | d4 g~ g s | d4 <g, g> cis <g, g> |
+}
+ltB = {
+  bes,4 f,2 \tuplet 3/2 { f8 a,4 } | bes,4 f,2 \tuplet 3/2 { f8 c4 } | d4 g,2 \tuplet 3/2 { f8 d g } | b4 g2 \tuplet 3/2 { c'8 g bes } | a4 bes g2 |
+  fis4 g c d8. d16 | g,4 bes,8. bes,16 ees4 <g, g> | s4 bes,8. bes,16 ees4 <g, g> | s1 |
+}
+pB = { R1*9 }
+uC = {
+  <<
+    { \voiceOne
+      d'4-! <bes d' g'>^\markup "Ch."( <a c' f'> <g cis' e'> |
+      d'4) _\markup \italic "cresc." a'8.-! a'16-! gis'4-! d''( | a'4) a'8.-! a'16-! gis'4-! d''( | a'4)( d'') gis'( d'')( |
+      a'4)( <f' a' d''>^\markup "Ch." <e' g' c''> <d' gis' b'> | a'4) e''8.^\markup "Sw." -! e''16-! dis''4 a''^\markup "Gr." ( |
+      e''4) e''8.^\markup "Sw." -! e''16-! dis''4 a''^\markup "Gr." ( | e''4) _\markup \italic "cresc." a''( f'') a''( | fis''4) a''( g'') \tuplet 3/2 { a'8-! b'-! cis''-! } \bar "||" |
+    }
+    \new Voice { \voiceTwo
+      s1*5 | c'4 s2. | s1*3 |
+    }
+  >> \oneVoice
+}
+loC = {
+  s1 | s4 d'~ d' d' | s4 d'~ d' d' | s4 d' s d' | s1 | s4 a'~ a' a' | e'4 a'~ a' a' | e'4 a' f' a' | fis'4 a' g'~ \tuplet 3/2 { g'8 fis' e' } |
+}
+ltC = {
+  d4 e8. e16 a4 a,8. a,16 | <d f>4 f8. f16 bes4 d | a4 f8. f16 bes4 d | a4 d gis d | a4 b,8. b,16 e4 e,8. e,16 |
+  a,4 \clef treble c'8. c'16 f'4 a | s4 c'8. c'16 f'4 a | s4 a s a | s4 a s2 \bar "||" |
+}
+pC = { R1*8 R1 \bar "||" }
+uD = {
+  \key d \major
+  <<
+    { \voiceOne
+      <fis' a' d''>2\ff <a' fis''>8.-! d''16-! fis''8-! a''-! |
+      <d'' d'''>2( <cis'' cis'''>2) |
+      <b' b''>2( a''4) \tuplet 3/2 { d''8-! e''-! fis''-! } |
+      g''4-! fis''-! e''2-! |
+      <fis' ais' cis'' fis''>2 <g' b' d'' g''>8.-. fis''16-. g''8-. gis''-. |
+      <a' cis'' e'' a''>2 <b' d'' fis'' b''>8.-. a''16-. b''8-. c'''-. |
+      <cis'' eis'' gis'' cis'''>2 <e'' fis'' ais'' e'''>4 <d'' fis'' d'''>8-! <cis'' e'' cis'''>-! |
+      <b' d'' e'' gis'' b''>4. <a' a''>8 <a' cis'' e'' g''>4 <d'' fis''>8-! <cis'' e''>-! |
+    }
+    \new Voice { \voiceTwo
+      s1 |
+      fis''4 g''2 fis''4 |
+      d''4 e''2 d''4 |
+      <a' cis''>4 <a' d''> <a' cis''>2 |
+      cis''4 e'' s8. fis'16 g'8 gis' |
+      e''4 g'' s8. a'16 b'8 c'' |
+      gis''4 b'' s a' |
+      s1 |
+    }
+    \new Voice { \voiceThree
+      s1*2 | s2 a'2 | s1*5 |
+    }
+  >> \oneVoice
+}
+loD = {
+  \key d \major
+  d'2( d'2)~ | d'4 e'2 fis'4 | <b g'>4 cis'2 d'4 | <a cis' e'>4 <a d' fis'> <a cis' e'>2 |
+  cis'4 e' <b d'>-. r | e'4 g' <d' fis'>-. r | gis'4 b' s2 | s2 <a cis' e' g'>4 <d' fis'>8-! <cis' e'>-! |
+}
+ltD = {
+  \key d \major
+  r8. d16-! fis8-! a-! d'4 cis' | b2 a | g fis | s1 |
+  <fis ais cis'>2 s | <a cis' e'>2 s | \clef treble <eis' gis'>2 <fis' ais'>4 b | <e' gis'>2 s |
+}
+pD = {
+  \key d \major
+  r8. d,16-! fis,8-! a,-! d4 cis | b,2 a, | g, fis, | e,4 d, a,2 |
+  fis,2 b,4-. r | a,2( d4-.) r | cis2( fis4) b, | e2 a,4 r |
+}
+uE = {
+  <<
+    { \voiceOne
+      <fis' a' d''>2 \tuplet 3/2 { <a' fis''>8-! d''-! fis''-! } \tuplet 3/2 { a''-! fis''-! a''-! } |
+      <d'' d'''>2( <cis'' cis'''>2) |
+      <b' b''>2( a''4) \tuplet 3/2 { d''8-! e''-! fis''-! } |
+      g''8.-! a''16-! fis''8.-! g''16-! e''2 |
+      <f' a' c'' f''>2 <g' bes' d'' g''>8.-. f''16-. g''8-. gis''-. |
+      <a' cis'' e'' a''>2 <bes' d'' f'' bes''>8.-. a''16-. bes''8-. b''-. |
+      <fis' a' c'' fis'' c'''>2 <b' g'' b''>4 \tuplet 3/2 { b''8 cis''' d''' } |
+    }
+    \new Voice { \voiceTwo
+      s1 |
+      fis''4 g''2 fis''4 |
+      d''4 e''2 d''4 |
+      <a' cis''>4 <a' d''> <a' cis''>2 |
+      c''4 ees'' s8. f'16 g'8 gis' |
+      e''4 g'' s8. a'16 bes'8 b' |
+      d''2. <gis' d'' e'' gis''>4 |
+    }
+    \new Voice { \voiceThree
+      s1*2 | s2 a'2 | s1*3 | s4 a''4 s2 |
+    }
+  >> \oneVoice
+}
+loE = {
+  d'2( d'2)~ | d'4 e'2 fis'4 | <b g'>4 cis'2 d'4 | <a cis' e'>4-! <a d' fis'>-! <a cis' e'>2 |
+  c'4 ees' <bes d'>-. r | e'4 g' <d' f'>-. r | <a d' fis'>2 <b d' g'>4 <gis b e'>~ |
+}
+ltE = {
+  \tuplet 3/2 { r8 d-! fis-! } \tuplet 3/2 { a-! fis-! a-! } d'4 cis' | b2. a4 | g2 fis | s1 |
+  <f a c'>2 s | <a cis' e'>2 s | \clef treble s1 |
+}
+pE = {
+  \tuplet 3/2 { r8 d, fis, } \tuplet 3/2 { a, fis, a, } d4 cis | b,4 e2 a,4 | g,4 cis2 fis,4 | e,4 d, a,2 |
+  f,2( bes,4-.) r | a,2( d4) r | d,2( g,4-.) e, |
+}
+uF = {
+  <<
+    { \voiceOne
+      <a'' cis'''>4 \tuplet 3/2 { cis'''8-! d'''-! e'''-! } <b'' d'''>4 \tuplet 3/2 { e'''8-! fis'''-! g'''-! } |
+      <d'' fis'' d''' fis'''>4 <cis''' e'''>8.-! <b'' d'''>16-! <a'' cis'''>8.-! <g'' b''>16-! <fis'' a''>8.-! <e'' g''>16-! |
+      <d'' fis''>4-. r a'2~ |
+      <a' cis'' e''>4 r4_\markup "Sw." \> r2\fermata |
+      r4\p d'^\markup { \bold "Gr." "Fl. 8.4" }( cis' g' |
+      fis'2 e' | a'4 fis' e' g' | <d' fis'> <a' c''> <g' b'> <fis' a'> | g'4 d'' fis' a') |
+    }
+    \new Voice { \voiceTwo
+      <a' cis''>4 <ais' e'' fis'' ais''> <b' d'' fis''> <cis'' g'' a'' c'''> |
+      s1 | s1 | s1 | s1 |
+      r4 d'2 cis'4 | d'2. cis'4 | s1 | g'2 fis'4 d'~ |
+    }
+  >> \oneVoice
+}
+loF = {
+  <a cis' e'>4 <ais cis' fis'>~ <b d' fis'> <cis' e' a'>~ |
+  <d' fis' a'>4 r <g b e' g'> r |
+  <a d' fis'>4 \tuplet 3/2 { a8-. d'-. fis'-. } s2 |
+  <a cis' e' g'>4 \tuplet 3/2 { a,8-. cis-. e-. } a2\fermata~ |
+  a1~ | a1~ | a1 | s2 d'2~ | d'1 |
+}
+ltF = {
+  s1*3 | \clef bass s1 | s1*3 | d4 \tuplet 3/2 { d8-. fis-. a-. } s2 | s1 |
+}
+pF = {
+  a,4-. fis,4( b,4-.) a,( | d4) r g, r | a,4 r r2 | a,4 r r\fermata a,\p( |
+  fis2_\markup "Fl. 8.16" g4 e | d2 a,2) | fis4 a g e | d2. d4 | b2 a4 fis |
+}
+uG = {
+  <<
+    { \voiceOne
+      e''2( d''2 | cis''4 a' b' gis')  | s4 fis' g' a' |
+      fis''2_\markup \italic "cresc." g''4 e'' | d''2 s | fis''4 a'' g'' e'' | d''2. d''4 |
+    }
+    \new Voice { \voiceTwo
+      e'4 a'2 d'4 | e'1~ | <cis' e'>4_\markup \bold "Gr." s2. |
+      s1 | s2 a'2~ | a'2. g'4 | <d' fis'>2 c''2 |
+    }
+    \new Voice { \voiceThree
+      s1*2 | a'1 | a'1~ | a'1 | s1*2 |
+    }
+  >> \oneVoice
+}
+loG = {
+  a4 cis' d' \clef treble fis' | a'4 e'2 d'4 | \clef bass s4 d' b <cis' e'> |
+  \tuplet 3/2 { d8 fis a } \tuplet 3/2 { d' a fis } \tuplet 3/2 { e g a } \tuplet 3/2 { cis' a g } |
+  \tuplet 3/2 { fis8 a d' } \tuplet 3/2 { fis' d' a } \tuplet 3/2 { g a cis' } \tuplet 3/2 { e' cis' a } |
+  \tuplet 3/2 { fis8 a d' } \tuplet 3/2 { fis' d' a } \tuplet 3/2 { e a cis' } \tuplet 3/2 { <cis' e'>8 cis' a } |
+  \tuplet 3/2 { d8 fis b } \tuplet 3/2 { d' b fis } \tuplet 3/2 { d fis a } \tuplet 3/2 { d' a fis } |
+}
+ltG = { s1*7 }
+pG = {
+  <<
+    { \voiceOne a4 g fis2 | e4 cis' d' b | a1~ | a1~ | a1~ | a2. s4 | s1 | }
+    \new Voice { \voiceTwo s1*3 | d,4 r e, r | fis, r g, r | fis, r a, r | b,2 a, | }
+  >> \oneVoice
+}
+uH = {
+  <<
+    { \voiceOne
+      b''2_\markup \italic "cresc." a''4 fis'' | a''4 g'' fis''2 | e''4 <dis'' fis''> <e'' g''> e'' |
+      <a' d''>8 a'16 a' a'8 a' <g' a' cis''>8 a'16 a' \tuplet 3/2 { a'8 a' a' } |
+      <fis' a' d''>2\ff^\markup \italic "tutti." \tuplet 3/2 { <a' fis''>8-. d''-. fis''-. } \tuplet 3/2 { a''-. fis''-. a''-. } |
+      <d'' fis'' d'''>4-. r <e'' g'' a'' cis''' e'''>4-. r8. <fis'' a'' d''' fis'''>16 |
+      <fis'' a'' d''' fis'''>2~ <fis'' a'' d''' fis'''>8 r r4 \bar "|." |
+    }
+    \new Voice { \voiceTwo
+      b'4 cis'' d''2 | <a' cis''>2 <a' c''>2 | b'2. b'4 |
+      s1*4 |
+    }
+    \new Voice { \voiceThree
+      s1*2 | s4 a'4 g'2 | s1*4 |
+    }
+  >> \oneVoice
+}
+loH = {
+  s1 | e'2 fis'2 | s1 | <a d'>4 r <a cis' e'> r | d'2( d'2)~ | <b d'>4 r <a cis' e' g' a'>4 r8. <a d' fis' a'>16 | <a d' fis' a'>2~ <a d' fis' a'>8 r r4 \bar "|." |
+}
+ltH = {
+  \tuplet 3/2 { g8 b d' } \tuplet 3/2 { g' d' b } \tuplet 3/2 { fis a d' } \tuplet 3/2 { fis' d' a } |
+  \tuplet 3/2 { e8 a cis' } \tuplet 3/2 { e' cis' a } \tuplet 3/2 { fis a dis' } \tuplet 3/2 { fis' dis' a } |
+  \tuplet 3/2 { b8 e' g' } \tuplet 3/2 { a dis' fis' } \tuplet 3/2 { g b e' } \tuplet 3/2 { g b e' } |
+  s1 | \tuplet 3/2 { r8 d-. fis-. } \tuplet 3/2 { a-. fis-. a-. } d'4 cis' | s2 \clef treble s2 | s1 |
+}
+pH = {
+  g,2 fis, | e,2 dis, | g,4 fis, e, g, | a,4 r a, r |
+  \tuplet 3/2 { r8 d, fis, } \tuplet 3/2 { a, fis, a, } d4 cis | b,4 r a, r | <d, d>2~ <d, d>8 r r4 \bar "|." |
+}
+
+upperEnd = { \bar "||" \key bes \major \tempo "Trio." \uA \uB \uC \uD \uE \uF \uG \uH }
+lowerEndOne = { \key bes \major \loA \loB \loC \loD \loE \loF \loG \loH }
+lowerEndTwo = { \ltA \ltB \ltC \ltD \ltE \ltF \ltG \ltH }
+pedalEnd = { \key bes \major \pA \pB \pC \pD \pE \pF \pG \pH }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Score
