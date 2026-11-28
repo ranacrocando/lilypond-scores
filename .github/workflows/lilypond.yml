@@ -69,7 +69,7 @@ jobs:
           echo "Listing files in ${{matrix.directory}}:"
           ls -R ${{matrix.directory}}
       - name: Upload PDF Artifacts
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: "${{matrix.directory}} Scores"
           path: ${{matrix.directory}}/*.pdf
@@ -84,7 +84,7 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Download All PDF Artifacts
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v8
         with:
           path: release_pdf
       - name: Copy all PDFs to root level
