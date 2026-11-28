@@ -271,5 +271,4 @@ dynamics = {
     \new Staff = "leftHand" \leftHand
   >>
   \layout {}
-  \midi { \tempo 2 = 50 }
 }
