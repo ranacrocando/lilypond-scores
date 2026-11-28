@@ -13,9 +13,7 @@
 % bars 27-38 = Peters 41-52.
 
 \header {
-  title = "Wächterlied"
-  subtitle = "Watchman's Song"
-  subsubtitle = "(Nach einer Aufführung von Shakespeare's Macbeth componirt)"
+  title = "Vægtersang"
   composer = "Edvard Grieg (1843-1907)"
   opus = "Op. 12, No. 3"
   meter = \markup \italic "Source: Edition Peters No. 1269, ed. Ruthardt"
