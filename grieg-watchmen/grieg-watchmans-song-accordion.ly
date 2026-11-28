@@ -8,7 +8,8 @@
 % Accordion version of grieg-watchmans-song.ly (the piano original):
 % the bass staff keeps only the lowest voice of the left hand; all other left-hand notes
 % are moved to the upper staff (an octave higher where they would lie below F3,
-% exact doublings merged). Pedal marks are omitted.
+% exact doublings merged). Exception: bars 7/15/23/51 keep both left-hand voices.
+% Pedal marks are omitted.
 %
 % Bar numbers follow the source: the upbeat is bar 0, the Intermezzo starts at bar 25,
 % the return of the opening at bar 40.
@@ -59,16 +60,19 @@ lhPhraseA = {
 }
 
 % bar 7 and first half of bar 8 (= 15-16, 23-24)
+% exception to the one-voice bass: bar 7 keeps the piano's two left-hand voices,
+% so the E-D# suspension stays in the bass and the upper staff stays light
 rhCadenceBar = {
   << { \voiceOne fis'4 fis' fis'4. e'8 }
-     \new Voice { \voiceTwo <cis' e'>4 <a e'> <a~ b~ e'>( <a b dis'>) } >> \oneVoice |
+     \new Voice { \voiceTwo cis'4 a <a b>2 } >> \oneVoice |
 }
 rhCadence = {
   \rhCadenceBar
   <gis b e'>2
 }
 lhCadenceBar = {
-  a,4 fis, b,2 |
+  << { \voiceOne e4 e e( dis) }
+     \new Voice { \voiceTwo a,4 fis, b,2 } >> \oneVoice |
 }
 lhCadence = {
   \lhCadenceBar
@@ -178,7 +182,7 @@ rightHand = {
   cis''4) cis'' b' a'8 gis' |
   << { \voiceOne a'2 gis' } \new Voice { \voiceTwo cis'4 dis' e' bis } >> \oneVoice |
   << { \voiceOne fis'4^\markup \italic "ritard." fis' fis'4.( e'8) }
-     \new Voice { \voiceTwo <cis' e'>4 <a e'> <a~ b~ e'>( <a b dis'>) } >> \oneVoice |
+     \new Voice { \voiceTwo cis'4 a <a b>2 } >> \oneVoice |
   <gis b e'>1\fermata |
   \bar "|."
 }
