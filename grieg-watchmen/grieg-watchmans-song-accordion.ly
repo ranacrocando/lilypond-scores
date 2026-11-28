@@ -61,7 +61,7 @@ lhPhraseA = {
 % bar 7 and first half of bar 8 (= 15-16, 23-24)
 rhCadenceBar = {
   << { \voiceOne fis'4 fis' fis'4. e'8 }
-     \new Voice { \voiceTwo <cis' e'>4 <a e'> <a~ b~ e'> <a b dis'> } >> \oneVoice |
+     \new Voice { \voiceTwo <cis' e'>4 <a e'> <a~ b~ e'>( <a b dis'>) } >> \oneVoice |
 }
 rhCadence = {
   \rhCadenceBar
@@ -178,7 +178,7 @@ rightHand = {
   cis''4) cis'' b' a'8 gis' |
   << { \voiceOne a'2 gis' } \new Voice { \voiceTwo cis'4 dis' e' bis } >> \oneVoice |
   << { \voiceOne fis'4^\markup \italic "ritard." fis' fis'4.( e'8) }
-     \new Voice { \voiceTwo <cis' e'>4 <a e'> <a~ b~ e'> <a b dis'> } >> \oneVoice |
+     \new Voice { \voiceTwo <cis' e'>4 <a e'> <a~ b~ e'>( <a b dis'>) } >> \oneVoice |
   <gis b e'>1\fermata |
   \bar "|."
 }
