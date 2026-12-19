@@ -25,7 +25,6 @@
   title = "Vægtersang"
   instrument = "Accordion"
   composer = "Edvard Grieg (1843-1907)"
-  arranger = "arr. ranacrocando"
   opus = "Op. 12, No. 3"
   meter = \markup \italic "Source: Edition Peters No. 1269, ed. Ruthardt"
   tagline = \markup {
