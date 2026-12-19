@@ -13,6 +13,7 @@
 % exact doublings merged). Exception: bars 7/15/37 keep both left-hand voices.
 % Pedal marks are omitted; the pedalled Intermezzo bass notes are tied instead.
 % Added for accordion: register suggestions (bars 0, 18, 26), portato in bars 3 and 33.
+% Bellows changes (open/close marks above the upper staff): see the variable `bellows`.
 %
 % Repeats as in the first edition (Copenhagen: Horneman, 1867, IMSLP #995554), which was
 % used to cross-check; Peters writes them out. Bar numbers count written bars:
@@ -136,7 +137,7 @@ rightHand = {
   \clef treble
   \global
   \tempo "Molto Andante e semplice."
-  \discant "10"
+  \discant "11"
   \partial 4 b4( |
   % bars 1-8
   \rhPhraseA
@@ -160,7 +161,7 @@ rightHand = {
   % bars 18-26: Intermezzo
   \key e \minor
   \tempo \markup \column { "Intermezzo." \normal-text "(Geister der Nacht.)" }
-  \discant "11"
+  \discant "21"
   \repeat volta 2 {
     \rhGhostsE
     \rhGhostsF
@@ -169,7 +170,7 @@ rightHand = {
     { <dis' fis'! b'>1 | }
     {
       \key e \major
-      \discant "10"
+      \discant "11"
       <dis' fis' b'>2 r4 b'4~ |
     }
   }
@@ -274,9 +275,37 @@ dynamics = {
   s1 |
 }
 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Bellows changes (Balgwechsel), above the upper staff: one skip per written bar
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% open (Aufzug) and close (Zudruck)
+bOpen = ^\markup \musicglyph "scripts.downbow"
+bClose = ^\markup \musicglyph "scripts.upbow"
+
+bellows = {
+  \partial 4 s4\bOpen |
+  % bars 1-8
+  s1 | s1 | s1\bClose | s2. s4\bOpen |
+  s1 | s1 | s1\bClose | s2. s4\bOpen |
+  % bars 9-17
+  s1 | s2. s4\bClose | s1 | s2. s4\bOpen |
+  s1 | s1 | s1\bClose | s2. s4\bOpen | s1 |
+  % bars 18-26: Intermezzo
+  % open through the E minor group up to the D major chord (18-21),
+  % close through the F major group up to the B major chord (22-25 and 26)
+  s1\bOpen | s1 | s1 | s1 |
+  s1\bClose | s1 | s1 | s1 | s2. s4\bOpen |
+  % bars 27-38
+  s1 | s2. s4\bClose | s1 | s2. s4\bOpen |
+  s1 | s1 | s1\bClose | s2. s4\bOpen |
+  s1 | s1 | s1\bClose | s1 |
+}
+
 \score {
   \new PianoStaff <<
-    \new Staff = "rightHand" \rightHand
+    \new Staff = "rightHand" << \rightHand \new Voice \bellows >>
     \new Dynamics \dynamics
     \new Staff = "leftHand" \leftHand
   >>
